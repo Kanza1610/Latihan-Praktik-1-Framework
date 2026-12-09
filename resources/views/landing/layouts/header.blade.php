@@ -7,16 +7,17 @@
                             <div class="menu-wrap">
                                 <nav class="menu-nav show">
                                     <div class="logo">
-                                        <a href="#home">
+                                        <a href="{{ route('Home') }}">
                                             <img src="{{ asset('landing/img/logo/logo.png') }}" alt="Logo">
                                         </a>
                                     </div>
                                     <div class="navbar-wrap main-menu d-none d-lg-flex">
                                         <ul class="navigation">
-                                            <li class="active"><a href="#home">Home</a></li>
-                                            <li><a href="#movies">Movies</a></li>
-                                            <li><a href="#tv-series">TV Shows</a></li>
-                                            <li><a href="#services">Services</a></li>
+                                            <li class="{{ request()->routeIs('Home') ? 'active' : '' }}"><a href="{{ route('Home') }}#home">Home</a></li>
+                                            <li><a href="{{ route('Home') }}#movies">Movies</a></li>
+                                            <li class="{{ request()->routeIs('foods') ? 'active' : '' }}"><a href="{{ route('foods') }}">Food</a></li>
+                                            <li><a href="{{ route('Home') }}#tv-series">TV Shows</a></li>
+                                            <li><a href="{{ route('Home') }}#services">Services</a></li>
                                             <li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
                                         </ul>
                                     </div>
@@ -45,7 +46,7 @@
                                 <div class="close-btn"><i class="fas fa-times"></i></div>
 
                                 <nav class="menu-box">
-                                    <div class="nav-logo"><a href="#home"><img src="{{ asset('landing/img/logo/logo.png') }}" alt="" title=""></a>
+                                    <div class="nav-logo"><a href="{{ route('Home') }}"><img src="{{ asset('landing/img/logo/logo.png') }}" alt="" title=""></a>
                                     </div>
                                     <div class="menu-outer">
                                         <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
